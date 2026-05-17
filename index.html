@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Resonance and Bloom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Outfit:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="immersive" id="immersive">
+      <div class="ambient-glow" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <div class="visual-layer">
+        <div class="page-background" aria-hidden="true"></div>
+        <div class="visual-placeholder" id="placeholder">
+          <p class="placeholder-title">Resonance <span class="title-and">and</span> Bloom</p>
+          <p class="placeholder-hint">按下任意鍵進入聲景</p>
+        </div>
+        <div class="visual-stack" id="visualStack" aria-hidden="true"></div>
+        <div class="visual-vignette" aria-hidden="true"></div>
+      </div>
+
+      <div class="ui-overlay" id="uiOverlay">
+        <header class="site-header">
+          <p class="eyebrow">Sound Bath</p>
+          <h1>Resonance <span class="title-and">and</span> Bloom</h1>
+        </header>
+
+        <div class="now-playing" id="nowPlaying" aria-live="polite" hidden>
+          <span class="now-label" id="nowLabel"></span>
+          <span class="now-note" id="nowNote"></span>
+        </div>
+
+        <button
+          type="button"
+          class="ui-toggle"
+          id="uiToggle"
+          aria-expanded="false"
+          aria-controls="legendPanel"
+          title="顯示鍵盤對照"
+        >
+          鍵位
+        </button>
+
+        <aside class="legend-panel" id="legendPanel" hidden aria-label="鍵盤對照">
+          <div class="legend-group" data-instrument="bass">
+            <h2>Bass</h2>
+            <div class="keys" id="keys-bass"></div>
+          </div>
+          <div class="legend-group" data-instrument="handpan">
+            <h2>Handpan</h2>
+            <div class="keys" id="keys-handpan"></div>
+          </div>
+          <div class="legend-group" data-instrument="pad">
+            <h2>Pad</h2>
+            <div class="keys" id="keys-pad"></div>
+          </div>
+          <div class="legend-group" data-instrument="ambience">
+            <h2>Ambience</h2>
+            <div class="keys" id="keys-ambience"></div>
+          </div>
+          <p class="legend-hint"><kbd>.</kbd> 自動播放 · <kbd>/</kbd> 停止全部</p>
+        </aside>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
